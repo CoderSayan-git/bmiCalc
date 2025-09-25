@@ -13,9 +13,10 @@ const App = () => {
     setHeight(event.target.value);
   }
 
-  const output = useMemo(() => {
-    return ((weight * 10000) / (height * height)).toFixed(2);
-  }, [weight, height]);
+  const output = useMemo(
+    () => {
+      return ((weight * 10000) / (height * height)).toFixed(2);
+    }, [weight, height]);
 
   const bmiCategory = useMemo(() => {
     const bmi = parseFloat(output);
@@ -26,46 +27,48 @@ const App = () => {
   }, [output]);
 
   return (
-    <main>
+    <div className="App">
       <div className="heading">
-        <h1> Project 1 : BMI Calculator </h1>
+        <h1> BMI Calculator </h1>
       </div>
 
       <div className="input-section">
-        <p className="slider-output">Weight : {weight} kg</p>
-        <input
-          className="input-slider"
-          type="range"
-          min="40"
-          max="150"
-          step="1"
-          value={weight}
-          onChange={weightChange}
-        />
+        <div className="slider-container">
+          <p className="slider-output">Weight : {weight} kg</p>
+          <input
+            className="input-slider"
+            type="range"
+            min="40"
+            max="150"
+            step="1"
+            value={weight}
+            onChange={weightChange}
+          />
+        </div>
 
-        <p className="slider-output">Height : {height} cm</p>
-        <input
-          className="input-slider"
-          type="range"
-          min="100"
-          max="250"
-          step="1"
-          value={height}
-          onChange={heightChange}
-        />
+        <div className="slider-container">
+          <p className="slider-output">Height : {height} cm</p>
+          <input
+            className="input-slider"
+            type="range"
+            min="100"
+            max="250"
+            step="1"
+            value={height}
+            onChange={heightChange}
+          />
+        </div>
       </div>
 
       <div className="output-section">
-        <p>Your BMI is </p>
+        <p className="bmi-label">Your BMI is</p>
         <p className="output">{output}</p>
-        <br></br>
         <p className="category" style={{ color: bmiCategory.color }}>
-          Category : {bmiCategory.category}
+          {bmiCategory.category}
         </p>
+        <p className="credit">Made with ❤️ by <i><strong>Sayan Dhara</strong></i></p>
       </div>
-      
-      <p class="credit">Made with ❤️ by <i><strong>Sayan Dhara</strong></i></p>
-    </main>
+    </div>
   )
 }
 
