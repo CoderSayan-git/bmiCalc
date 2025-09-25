@@ -7,7 +7,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 ## 🚀 Live Demo
 
 The project is deployed and accessible here:
-👉 [View on Netlify](https://magical-custard-e0f7b0.netlify.app/)
+👉 [View on Netlify](https://admirable-frangollo-5b04cc.netlify.app/)
 
 ---
 
